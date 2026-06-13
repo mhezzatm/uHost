@@ -1,2 +1,0 @@
-# uHost
-Course Project
