@@ -1,40 +1,65 @@
-const backdrop = document.querySelector(".backdrop");
-const selectPlanButtons = document.querySelectorAll(".plan button");
-const modal = document.querySelector(".modal");
-const btnNo = document.querySelector(".modal__action--negative");
-const btnToggle = document.querySelector(".toggle-button");
-const navMobile = document.querySelector(".mobile-nav");
+var backdrop = document.querySelector(".backdrop");
+var modal = document.querySelector(".modal");
+var modalNoButton = document.querySelector(".modal__action--negative");
+var selectPlanButtons = document.querySelectorAll(".plan button");
+var toggleButton = document.querySelector(".toggle-button");
+var mobileNav = document.querySelector(".mobile-nav");
+const btnCTA = document.querySelector(".main-nav__item--cta");
+
+// console.dir(backdrop.style['background-image']);
 
 // console.dir(backdrop);
-
-// backdrop.style.display = "block";
-
-// console.log(selectPlanButtons);
-
-if (selectPlanButtons.length > 0) {
-  selectPlanButtons.forEach((button) => {
-    button.addEventListener("click", (e) => {
-      // backdrop.style.display = "block";
-      // modal.style.display = "block";
-      backdrop.classList.add("open");
-      // backdrop.className = backdrop.className + " open";
+for (var i = 0; i < selectPlanButtons.length; i++) {
+  selectPlanButtons[i].addEventListener("click", function () {
+    // modal.style.display = "block";
+    // backdrop.style.display = "block";
+    // modal.className = 'open'; // This will actually overwrite the complete class list
+    modal.style.display = "block";
+    backdrop.style.display = "block";
+    setTimeout(() => {
       modal.classList.add("open");
-    });
+      backdrop.classList.add("open");
+    }, 1);
   });
-} else {
-  console.error("No buttons found");
 }
 
-btnNo.addEventListener("click", closeModal);
-backdrop.addEventListener("click", closeModal);
+backdrop.addEventListener("click", function () {
+  // mobileNav.style.display = 'none';
+  mobileNav.classList.remove("open");
+  closeModal();
+});
+
+if (modalNoButton) {
+  modalNoButton.addEventListener("click", closeModal);
+}
 
 function closeModal() {
+  //   backdrop.style.display = "none";
+  //   modal.style.display = "none";
+  if (modal) {
+    modal.classList.remove("open");
+  }
   backdrop.classList.remove("open");
-  modal.classList.remove("open");
-  navMobile.classList.remove("open");
+
+  setTimeout(() => {
+    modal.style.display = "none";
+    backdrop.style.display = "none";
+  }, 400);
 }
 
-btnToggle.addEventListener("click", (e) => {
-  navMobile.classList.add("open");
+toggleButton.addEventListener("click", function () {
+  // mobileNav.style.display = 'block';
+  // backdrop.style.display = 'block';
+  mobileNav.classList.add("open");
   backdrop.classList.add("open");
+});
+
+btnCTA.addEventListener("animationstart", (e) => {
+  console.log("Animation Started", e);
+});
+btnCTA.addEventListener("animationiteration", (e) => {
+  console.log("Animation Iterated", e);
+});
+btnCTA.addEventListener("animationend", (e) => {
+  console.log("Animation Ended", e);
 });
